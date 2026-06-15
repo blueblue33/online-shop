@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="fragments/header :: head(~{::title})">
+    <title>商品管理 - 管理后台</title>
+</head>
+<body>
+<div th:replace="fragments/header :: navbar"></div>
+<div class="container py-4">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h4><i class="bi bi-box"></i> 商品管理</h4>
+        <div>
+            <a href="/admin/" class="btn btn-outline-secondary btn-sm"><i class="bi bi-arrow-left"></i> 返回后台</a>
+            <a href="/admin/product/edit" class="btn btn-primary btn-sm ms-2"><i class="bi bi-plus"></i> 添加商品</a>
+        </div>
+    </div>
+    <div class="table-responsive">
+        <table class="table table-hover">
+            <thead class="table-light">
+                <tr>
+                    <th>ID</th><th>图片</th><th>名称</th><th>分类</th><th>价格</th><th>库存</th><th>产地</th><th>热门</th><th>操作</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr th:each="product : ${page.records}">
+                    <td th:text="${product.id}"></td>
+                    <td><img th:src="${product.image != null ? product.image : 'https://picsum.photos/40/40?random=' + product.id}"
+                             width="40" height="40" style="object-fit: cover;" class="rounded"></td>
+                    <td th:text="${product.name}"></td>
+                    <td><span class="badge bg-secondary" th:text="${product.categoryName}"></span></td>
+                    <td class="text-danger fw-bold">¥<span th:text="${product.price}"></span></td>
+                    <td th:text="${product.stock}"></td>
+                    <td th:text="${product.productionPlace}"></td>
+                    <td>
+                        <span class="badge" th:classappend="${product.isHot == 1} ? 'bg-warning text-dark' : 'bg-light text-dark'"
+                              th:text="${product.isHot == 1} ? '是' : '否'"></span>
+                    </td>
+                    <td>
+                        <a th:href="@{/admin/product/edit(id=${product.id})}" class="btn btn-sm btn-outline-primary">
+                            <i class="bi bi-pencil"></i>
+                        </a>
+                        <a th:href="@{/admin/product/delete(id=${product.id})}" class="btn btn-sm btn-outline-danger"
+                           onclick="return confirm('确定删除？')"><i class="bi bi-trash"></i></a>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+    <nav th:if="${page.pages > 1}">
+        <ul class="pagination justify-content-center">
+            <li class="page-item" th:classappend="${page.current <= 1 ? 'disabled' : ''}">
+                <a class="page-link" th:href="@{/admin/product(pageNum=${page.current - 1})}">上一页</a>
+            </li>
+            <li class="page-item" th:each="i : ${#numbers.sequence(1, page.pages)}"
+                th:classappend="${i == page.current ? 'active' : ''}">
+                <a class="page-link" th:href="@{/admin/product(pageNum=${i})}" th:text="${i}"></a>
+            </li>
+            <li class="page-item" th:classappend="${page.current >= page.pages ? 'disabled' : ''}">
+                <a class="page-link" th:href="@{/admin/product(pageNum=${page.current + 1})}">下一页</a>
+            </li>
+        </ul>
+    </nav>
+</div>
+<div th:replace="fragments/footer :: footer"></div>
+</body>
+</html>

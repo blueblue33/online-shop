@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="fragments/header :: head(~{::title})">
+    <title>评论管理 - 管理后台</title>
+</head>
+<body>
+<div th:replace="fragments/header :: navbar"></div>
+<div class="container py-4">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h4><i class="bi bi-chat-dots"></i> 评论管理</h4>
+        <a href="/admin/" class="btn btn-outline-secondary btn-sm"><i class="bi bi-arrow-left"></i> 返回后台</a>
+    </div>
+    <div class="table-responsive">
+        <table class="table table-hover">
+            <thead class="table-light">
+                <tr><th>ID</th><th>用户</th><th>商品ID</th><th>评论内容</th><th>评论时间</th><th>操作</th></tr>
+            </thead>
+            <tbody>
+                <tr th:each="comment : ${page.records}">
+                    <td th:text="${comment.id}"></td>
+                    <td th:text="${comment.username}"></td>
+                    <td th:text="${comment.productId}"></td>
+                    <td th:text="${comment.content}"></td>
+                    <td th:text="${#temporals.format(comment.createTime, 'yyyy-MM-dd HH:mm')}"></td>
+                    <td>
+                        <a th:href="@{/admin/comment/delete(id=${comment.id})}" class="btn btn-sm btn-outline-danger"
+                           onclick="return confirm('确定删除该评论吗？')"><i class="bi bi-trash"></i></a>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+    <nav th:if="${page.pages > 1}">
+        <ul class="pagination justify-content-center">
+            <li class="page-item" th:classappend="${page.current <= 1 ? 'disabled' : ''}">
+                <a class="page-link" th:href="@{/admin/comment(pageNum=${page.current - 1})}">上一页</a>
+            </li>
+            <li class="page-item" th:each="i : ${#numbers.sequence(1, page.pages)}"
+                th:classappend="${i == page.current ? 'active' : ''}">
+                <a class="page-link" th:href="@{/admin/comment(pageNum=${i})}" th:text="${i}"></a>
+            </li>
+            <li class="page-item" th:classappend="${page.current >= page.pages ? 'disabled' : ''}">
+                <a class="page-link" th:href="@{/admin/comment(pageNum=${page.current + 1})}">下一页</a>
+            </li>
+        </ul>
+    </nav>
+</div>
+<div th:replace="fragments/footer :: footer"></div>
+</body>
+</html>

@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="fragments/header :: head(~{::title})">
+    <title>管理后台 - 网上商品超市</title>
+</head>
+<body>
+<div th:replace="fragments/header :: navbar"></div>
+
+<div class="container py-4">
+    <h3 class="mb-4"><i class="bi bi-gear"></i> 管理后台</h3>
+
+    <div class="row g-4 mb-4">
+        <div class="col-6 col-md-3">
+            <div class="card bg-primary text-white text-center">
+                <div class="card-body">
+                    <i class="bi bi-people" style="font-size: 2rem;"></i>
+                    <h4 class="mt-2" th:text="${userCount}">0</h4>
+                    <p class="mb-0">用户总数</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-6 col-md-3">
+            <div class="card bg-success text-white text-center">
+                <div class="card-body">
+                    <i class="bi bi-box" style="font-size: 2rem;"></i>
+                    <h4 class="mt-2" th:text="${productCount}">0</h4>
+                    <p class="mb-0">商品总数</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-6 col-md-3">
+            <div class="card bg-warning text-dark text-center">
+                <div class="card-body">
+                    <i class="bi bi-receipt" style="font-size: 2rem;"></i>
+                    <h4 class="mt-2" th:text="${orderCount}">0</h4>
+                    <p class="mb-0">订单总数</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-6 col-md-3">
+            <div class="card bg-info text-white text-center">
+                <div class="card-body">
+                    <i class="bi bi-chat-dots" style="font-size: 2rem;"></i>
+                    <h4 class="mt-2" th:text="${commentCount}">0</h4>
+                    <p class="mb-0">评论总数</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row g-4">
+        <div class="col-md-4">
+            <a href="/admin/user" class="text-decoration-none">
+                <div class="card border-start border-4 shadow-sm h-100 border-primary">
+                    <div class="card-body text-center py-4">
+                        <i class="bi bi-people text-primary" style="font-size: 2.5rem;"></i>
+                        <h5 class="mt-2 text-dark">用户管理</h5>
+                    </div>
+                </div>
+            </a>
+        </div>
+        <div class="col-md-4">
+            <a href="/admin/category" class="text-decoration-none">
+                <div class="card border-start border-4 shadow-sm h-100 border-success">
+                    <div class="card-body text-center py-4">
+                        <i class="bi bi-tags text-success" style="font-size: 2.5rem;"></i>
+                        <h5 class="mt-2 text-dark">分类管理</h5>
+                    </div>
+                </div>
+            </a>
+        </div>
+        <div class="col-md-4">
+            <a href="/admin/product" class="text-decoration-none">
+                <div class="card border-start border-4 shadow-sm h-100 border-warning">
+                    <div class="card-body text-center py-4">
+                        <i class="bi bi-box text-warning" style="font-size: 2.5rem;"></i>
+                        <h5 class="mt-2 text-dark">商品管理</h5>
+                    </div>
+                </div>
+            </a>
+        </div>
+        <div class="col-md-4">
+            <a href="/admin/order" class="text-decoration-none">
+                <div class="card border-start border-4 shadow-sm h-100 border-info">
+                    <div class="card-body text-center py-4">
+                        <i class="bi bi-receipt text-info" style="font-size: 2.5rem;"></i>
+                        <h5 class="mt-2 text-dark">订单管理</h5>
+                    </div>
+                </div>
+            </a>
+        </div>
+        <div class="col-md-4">
+            <a href="/admin/comment" class="text-decoration-none">
+                <div class="card border-start border-4 shadow-sm h-100 border-danger">
+                    <div class="card-body text-center py-4">
+                        <i class="bi bi-chat-dots text-danger" style="font-size: 2.5rem;"></i>
+                        <h5 class="mt-2 text-dark">评论管理</h5>
+                    </div>
+                </div>
+            </a>
+        </div>
+    </div>
+</div>
+
+<div th:replace="fragments/footer :: footer"></div>
+</body>
+</html>

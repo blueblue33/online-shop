@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="fragments/header :: head(~{::title})">
+    <title th:text="${product.id == null} ? '添加商品' : '编辑商品'">商品编辑</title>
+</head>
+<body>
+<div th:replace="fragments/header :: navbar"></div>
+<div class="container py-4">
+    <h4 class="mb-3">
+        <i class="bi bi-box"></i>
+        <span th:text="${product.id == null} ? '添加商品' : '编辑商品'"></span>
+    </h4>
+    <div class="card">
+        <div class="card-body">
+            <form th:action="@{/admin/product/save}" method="post">
+                <input type="hidden" name="id" th:value="${product.id}">
+                <div class="row mb-3">
+                    <div class="col-md-6">
+                        <label class="form-label">商品名称 <span class="text-danger">*</span></label>
+                        <input type="text" name="name" class="form-control" th:value="${product.name}" required>
+                    </div>
+                    <div class="col-md-3">
+                        <label class="form-label">分类 <span class="text-danger">*</span></label>
+                        <select name="categoryId" class="form-select" required>
+                            <option value="">请选择分类</option>
+                            <option th:each="cat : ${categories}" th:value="${cat.id}"
+                                    th:text="${cat.name}"
+                                    th:selected="${product.categoryId != null && product.categoryId == cat.id}"></option>
+                        </select>
+                    </div>
+                    <div class="col-md-3">
+                        <label class="form-label">产地</label>
+                        <input type="text" name="productionPlace" class="form-control" th:value="${product.productionPlace}">
+                    </div>
+                </div>
+                <div class="row mb-3">
+                    <div class="col-md-3">
+                        <label class="form-label">价格 <span class="text-danger">*</span></label>
+                        <input type="number" step="0.01" name="price" class="form-control" th:value="${product.price}" required>
+                    </div>
+                    <div class="col-md-3">
+                        <label class="form-label">库存</label>
+                        <input type="number" name="stock" class="form-control" th:value="${product.stock != null ? product.stock : 0}">
+                    </div>
+                    <div class="col-md-3">
+                        <label class="form-label">图片URL</label>
+                        <input type="text" name="image" class="form-control" th:value="${product.image}">
+                    </div>
+                    <div class="col-md-3">
+                        <label class="form-label">热门推荐</label>
+                        <select name="isHot" class="form-select">
+                            <option value="0" th:selected="${product.isHot == null || product.isHot == 0}">否</option>
+                            <option value="1" th:selected="${product.isHot == 1}">是</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">商品描述</label>
+                    <textarea name="description" class="form-control" rows="4" th:text="${product.description}"></textarea>
+                </div>
+                <div class="d-flex gap-2">
+                    <button type="submit" class="btn btn-primary"><i class="bi bi-save"></i> 保存</button>
+                    <a href="/admin/product" class="btn btn-secondary"><i class="bi bi-x-circle"></i> 取消</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+<div th:replace="fragments/footer :: footer"></div>
+</body>
+</html>

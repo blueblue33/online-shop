@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="fragments/header :: head(~{::title})">
+    <title>分类管理 - 管理后台</title>
+</head>
+<body>
+<div th:replace="fragments/header :: navbar"></div>
+<div class="container py-4">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h4><i class="bi bi-tags"></i> 分类管理</h4>
+        <a href="/admin/" class="btn btn-outline-secondary btn-sm"><i class="bi bi-arrow-left"></i> 返回后台</a>
+    </div>
+
+    <div th:if="${error}" class="alert alert-danger alert-dismissible fade show mb-3" role="alert">
+        <i class="bi bi-exclamation-triangle"></i> <span th:text="${error}"></span>
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+
+    <div class="card mb-4">
+        <div class="card-header"><strong>添加/修改分类</strong></div>
+        <div class="card-body">
+            <form th:action="@{/admin/category/save}" method="post" class="row g-2">
+                <input type="hidden" name="id" id="editId">
+                <div class="col-md-4">
+                    <input type="text" name="name" id="editName" class="form-control" placeholder="分类名称" required>
+                </div>
+                <div class="col-md-5">
+                    <input type="text" name="description" id="editDesc" class="form-control" placeholder="分类描述">
+                </div>
+                <div class="col-md-3">
+                    <button type="submit" class="btn btn-primary w-100"><i class="bi bi-save"></i> 保存</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <table class="table table-hover">
+        <thead class="table-light">
+            <tr><th>ID</th><th>分类名称</th><th>描述</th><th>操作</th></tr>
+        </thead>
+        <tbody>
+            <tr th:each="cat : ${categories}">
+                <td th:text="${cat.id}"></td>
+                <td th:text="${cat.name}"></td>
+                <td th:text="${cat.description}"></td>
+                <td>
+                    <button class="btn btn-sm btn-outline-primary me-1"
+                            onclick="document.getElementById('editId').value='[[${cat.id}]]';document.getElementById('editName').value='[[${cat.name}]]';document.getElementById('editDesc').value='[[${cat.description}]]'">
+                        <i class="bi bi-pencil"></i> 编辑
+                    </button>
+                    <a th:href="@{/admin/category/delete(id=${cat.id})}" class="btn btn-sm btn-outline-danger"
+                       onclick="return confirm('确定删除？')"><i class="bi bi-trash"></i></a>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+<div th:replace="fragments/footer :: footer"></div>
+</body>
+</html>

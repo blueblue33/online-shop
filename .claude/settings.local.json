@@ -1,0 +1,41 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(sc query *)",
+      "Bash(net start *)",
+      "Bash(choco --version)",
+      "Bash(scoop --version)",
+      "Bash(winget --version)",
+      "Bash(/c/Program Files/MySQL/MySQL Server 8.0/bin/mysql *)",
+      "Bash(cmd.exe *)",
+      "Bash(/c/Windows/System32/cmd.exe *)",
+      "Bash(/c/Windows/System32/WindowsPowerShell/v1.0/powershell.exe *)",
+      "Bash(/c/Windows/System32/net.exe stop *)",
+      "Bash(choco list *)",
+      "Bash(find /c -maxdepth 4 -name \"mvn\" -type f)",
+      "Read(//c/Users/**)",
+      "Bash(/c/Users/hjy/.vscode/extensions/redhat.java-1.54.0-win32-x64/jre/21.0.10-win32-x86_64/bin/javac *)",
+      "Bash(curl -L -o /tmp/maven.zip \"https://dlcdn.apache.org/maven/maven-3/3.9.9/binaries/apache-maven-3.9.9-bin.zip\")",
+      "WebSearch",
+      "Bash(curl -L -o /tmp/maven.zip \"https://archive.apache.org/dist/maven/maven-3/3.9.9/binaries/apache-maven-3.9.9-bin.zip\")",
+      "Bash(curl -L --connect-timeout 10 -o /tmp/maven-aliyun.zip \"https://mirrors.aliyun.com/apache/maven/maven-3/3.9.9/binaries/apache-maven-3.9.9-bin.zip\")",
+      "Bash(unzip -q /tmp/maven.zip -d /c/Users/hjy/)",
+      "Bash(rm -f /tmp/maven.zip)",
+      "Bash(curl -L --retry 3 --connect-timeout 30 -o /tmp/maven.zip \"https://repo.maven.apache.org/maven2/org/apache/maven/apache-maven/3.9.9/apache-maven-3.9.9-bin.zip\")",
+      "Bash(curl *)",
+      "Bash(unzip -qo /tmp/maven2.zip -d /c/Users/hjy/)",
+      "Bash(JAVA_HOME=/c/Users/hjy/.vscode/extensions/redhat.java-1.54.0-win32-x64/jre/21.0.10-win32-x86_64 PATH=\"/c/Users/hjy/apache-maven-3.9.9/bin:$PATH\" mvn *)",
+      "Bash(\"/c/Program Files/MySQL/MySQL Server 8.0/bin/mysqld.exe\" --console)",
+      "Bash(\"/c/Program Files/MySQL/MySQL Server 8.0/bin/mysql\" -u root -p123456 -e \"SELECT 1\")",
+      "Bash(/c/Windows/System32/net.exe start *)",
+      "Bash(rm -f /tmp/mysqld.log)",
+      "Bash(\"/c/Program Files/MySQL/MySQL Server 8.0/bin/mysqld.exe\" --defaults-file=\"C:\\\\ProgramData\\\\MySQL\\\\MySQL Server 8.0\\\\my.ini\" --console)",
+      "Bash(\"/c/Program Files/MySQL/MySQL Server 8.0/bin/mysql\" -u root -p123456 -e \"SELECT 1 AS ok\")",
+      "Bash(echo \"MySQL PID: $!\")",
+      "Bash(\"/c/Program Files/MySQL/MySQL Server 8.0/bin/mysql\" -u root -p123456 -e \"SHOW DATABASES\")",
+      "Bash(/c/Windows/System32/taskkill.exe /f /im mysqld.exe)",
+      "Bash(/c/Windows/System32/netstat.exe -ano)",
+      "Bash(python3 -c \"import sys,json; d=json.load\\(sys.stdin\\); print\\(d.get\\('message',''\\)\\); t=d.get\\('trace',''\\); print\\('\\\\n'.join\\([l for l in t.split\\('\\\\\\\\n'\\) if 'Caused by' in l or 'Exception' in l][:5]\\)\\)\")"
+    ]
+  }
+}

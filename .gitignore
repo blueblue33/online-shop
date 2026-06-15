@@ -1,0 +1,28 @@
+# Maven
+target/
+*.class
+*.jar
+*.war
+
+# IDE
+.idea/
+.vscode/
+*.iml
+*.iws
+*.ipr
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+
+# Maven wrapper jar (generated)
+.mvn/wrapper/maven-wrapper.jar
+
+# Temporary files
+reset-mysql-password.bat
+start-mysql.bat
+setup-all.bat
+setup-env.sh
